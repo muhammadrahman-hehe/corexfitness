@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background-color: #F7F1E6;
+    color: #1A3D2B;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; }
+  p { font-size: 1rem; }
+}
+
+@layer components {
+  .btn-dark {
+    @apply bg-pashm text-cream px-10 py-4 text-sm tracking-luxury uppercase font-sans font-medium hover:bg-pashm-light transition-all duration-300 inline-block shadow-luxury;
+  }
+  .btn-outline {
+    @apply border-2 border-pashm text-pashm px-10 py-4 text-sm tracking-luxury uppercase font-sans font-medium hover:bg-pashm hover:text-cream transition-all duration-300 inline-block;
+  }
+  .btn-gold {
+    @apply bg-gold text-pashm px-10 py-4 text-sm tracking-luxury uppercase font-sans font-medium hover:bg-gold-light transition-all duration-300 inline-block shadow-gold;
+  }
+  .btn-ghost {
+    @apply text-pashm-muted text-sm tracking-luxury uppercase font-sans font-medium hover:text-pashm transition-colors duration-200;
+  }
+  .label-tag {
+    @apply text-sm tracking-widest uppercase text-gold font-sans font-semibold;
+  }
+  .section-heading {
+    @apply font-serif text-5xl md:text-6xl lg:text-7xl font-light text-pashm leading-tight;
+  }
+  .cart-drawer-overlay {
+    @apply fixed inset-0 bg-black/40 z-40 backdrop-blur-sm transition-opacity duration-300;
+  }
+  .cart-drawer {
+    @apply fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white z-50 flex flex-col shadow-2xl transition-transform duration-500;
+  }
+  .product-card { @apply cursor-pointer; }
+  .input-field {
+    @apply w-full border border-forest-pale px-4 py-3 text-base font-sans text-pashm focus:outline-none focus:border-pashm bg-white transition-colors duration-200 placeholder:text-pashm-muted/50;
+  }
+  .select-field {
+    @apply w-full border border-forest-pale px-4 py-3 text-base font-sans text-pashm focus:outline-none focus:border-pashm bg-white appearance-none cursor-pointer;
+  }
+  /* Gold shimmer text effect */
+  .text-shimmer {
+    background: linear-gradient(90deg, #C9A840 0%, #F5EAB8 40%, #C9A840 60%, #9C7E1A 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerMove 3s linear infinite;
+  }
+  /* Glass card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(26, 61, 43, 0.1);
+  }
+  /* Green gradient bg */
+  .gradient-green {
+    background: linear-gradient(135deg, #1A3D2B 0%, #2D6A4A 100%);
+  }
+}
+
+/* ── SCROLL REVEAL ──────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.reveal-visible { opacity: 1; transform: translateY(0); }
+.reveal-left  { opacity: 0; transform: translateX(-32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.reveal-visible  { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(32px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.reveal-visible { opacity: 1; transform: translateX(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── CART SCROLL ─────────────────────────────────────────────────────────── */
+.cart-items-scroll { scrollbar-width: thin; scrollbar-color: #D4E8DC transparent; }
+.cart-items-scroll::-webkit-scrollbar { width: 4px; }
+.cart-items-scroll::-webkit-scrollbar-track { background: transparent; }
+.cart-items-scroll::-webkit-scrollbar-thumb { background: #D4E8DC; border-radius: 2px; }
+
+/* ── IMAGE ZOOM ON HOVER ─────────────────────────────────────────────────── */
+.img-zoom {
+  transform: scale(1.04);
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-origin: center center;
+}
+.group:hover .img-zoom { transform: scale(1.10); }
+
+/* ── SHIMMER LOAD ─────────────────────────────────────────────────────────── */
+.img-shimmer {
+  background: linear-gradient(90deg, #D4E8DC 25%, #B8D8C4 50%, #D4E8DC 75%);
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.5s infinite;
+}
+@keyframes shimmerLoad {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── SHIMMER GOLD TEXT ────────────────────────────────────────────────────── */
+@keyframes shimmerMove {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── NAV LINK UNDERLINE ───────────────────────────────────────────────────── */
+.nav-link::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: #C9A840;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  transform-origin: left;
+}
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+/* ── PAGE FADE IN ─────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up         { animation: fadeUp 0.6s ease forwards; }
+.fade-up-delay-1 { animation: fadeUp 0.6s 0.1s ease both; }
+.fade-up-delay-2 { animation: fadeUp 0.6s 0.2s ease both; }
+.fade-up-delay-3 { animation: fadeUp 0.6s 0.3s ease both; }
+
+/* ── PARALLAX HERO ────────────────────────────────────────────────────────── */
+.parallax-img { will-change: transform; transition: transform 0.1s linear; }
+
+/* ── STAR RATING ─────────────────────────────────────────────────────────── */
+.star-btn { cursor: pointer; transition: transform 0.15s; }
+.star-btn:hover { transform: scale(1.2); }
+
+/* ── FEATURED CAROUSEL ────────────────────────────────────────────────────── */
+.carousel-track {
+  display: flex;
+  animation: carouselSlide 28s linear infinite;
+  will-change: transform;
+}
+.carousel-track:hover { animation-play-state: paused; }
+@keyframes carouselSlide {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── GLOW EFFECTS ────────────────────────────────────────────────────────── */
+.glow-green {
+  box-shadow: 0 0 30px rgba(26, 61, 43, 0.2), 0 8px 32px rgba(26, 61, 43, 0.15);
+}
+.glow-gold {
+  box-shadow: 0 0 20px rgba(201, 168, 64, 0.4), 0 4px 16px rgba(201, 168, 64, 0.2);
+}
+
+/* ── DECORATIVE LINE ──────────────────────────────────────────────────────── */
+.gold-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C9A840, transparent);
+}
+
+/* ── CHATBOT SCROLLBAR ────────────────────────────────────────────────────── */
+.chat-scroll { scrollbar-width: thin; scrollbar-color: #D4E8DC transparent; }
+.chat-scroll::-webkit-scrollbar { width: 4px; }
+.chat-scroll::-webkit-scrollbar-thumb { background: #D4E8DC; border-radius: 2px; }
+
+/* ── VALUE STRIP ──────────────────────────────────────────────────────────── */
+.value-strip-item {
+  position: relative;
+}
+.value-strip-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 2px;
+  height: 40%;
+  transform: translateY(-50%);
+  background: linear-gradient(to bottom, transparent, #C9A840, transparent);
+}
+
+/* ── PARALLAX TILT GRID ───────────────────────────────────────────────────── */
+/*
+ * 3-column grid where each column drifts at its own scroll speed and
+ * every card tilts on the X-axis as it enters / exits the viewport.
+ *
+ * Column speeds: left 1.2×  |  center 1.0×  |  right 1.4×
+ */
+
+/* Outer flex container – flush columns, aligned at top */
+.ptg-outer {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;           /* 24px – matches Tailwind gap-6 */
+  /* Extra vertical padding so the tallest column can scroll off-screen
+     without clipping; also prevents tilt from being cut by overflow */
+  padding-bottom: 4rem;
+}
+
+/* Each column is a flex column */
+.ptg-col {
+  flex: 1 1 0%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;            /* matches gap-6 */
+  /* Column transform is applied by JS; hardware-accelerate it */
+  will-change: transform;
+  transform: translateY(0);
+  transition: none;       /* JS-driven – no CSS transition */
+}
+
+/* Individual card wrapper */
+.ptg-card {
+  will-change: transform;
+  /* Preserve the perspective set by JS so child shadows look right */
+  transform-style: preserve-3d;
+  /* Smooth micro-interpolation between JS frames */
+  transition: transform 0.08s linear;
+}
+
+/* Slightly elevate card shadow on hover to sell the 3-D depth */
+.ptg-card:hover {
+  z-index: 10;
+}
+
+/* Wider gap on larger screens */
+@media (min-width: 1024px) {
+  .ptg-outer { gap: 2rem; }  /* gap-8 */
+  .ptg-col   { gap: 2rem; }
+}
