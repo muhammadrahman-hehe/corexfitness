@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pashm-frontend.vercel.app/sitemap.xml
